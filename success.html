@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration Successful</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="success-container">
+
+        <div class="success-icon">✓</div>
+
+        <h1>Registration Successful!</h1>
+
+        <p class="success-subtitle">
+            Your student registration has been completed successfully.
+        </p>
+
+        <div class="details-card">
+            <h2>Registration Details</h2>
+
+            <div class="detail-row">
+                <span>Full Name</span>
+                <strong id="displayName">-</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Email</span>
+                <strong id="displayEmail">-</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Mobile</span>
+                <strong id="displayMobile">-</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Course</span>
+                <strong id="displayCourse">-</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Gender</span>
+                <strong id="displayGender">-</strong>
+            </div>
+        </div>
+
+        <a href="index.html" class="back-button">
+            Register Another Student
+        </a>
+
+        <p class="footer-note">
+            Thank you for registering with us!
+        </p>
+
+    </div>
+
+    <script>
+        // Get registration data from sessionStorage
+        const registrationData = sessionStorage.getItem("studentData");
+
+        if (registrationData) {
+
+            const student = JSON.parse(registrationData);
+
+            document.getElementById("displayName").textContent = student.name;
+            document.getElementById("displayEmail").textContent = student.email;
+            document.getElementById("displayMobile").textContent = student.mobile;
+            document.getElementById("displayCourse").textContent = student.course;
+            document.getElementById("displayGender").textContent = student.gender;
+
+        } else {
+
+            // If someone opens the page directly
+            document.querySelector(".success-container").innerHTML = `
+                <h1>No Registration Found</h1>
+                <p>Please complete the registration form first.</p>
+                <a href="index.html" class="back-button">
+                    Go to Registration Form
+                </a>
+            `;
+
+        }
+    </script>
+
+</body>
+</html>
